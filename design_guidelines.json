@@ -1,0 +1,214 @@
+{
+  "theme_archetype": "Archetype 3 (Pastel & Soft) + Archetype 6 (Vibrant Play) - Light Theme",
+  "domain": "Loja Infantil (Children's Clothing Store Management)",
+  "design_philosophy": "Modern, colorful, children's theme with soft pastel colors (pink, blue, yellow, white). Friendly, approachable, yet professional and clear enough for a business management dashboard. Focus on rounded corners, soft shadows, and legible typography.",
+  "colors": {
+    "primary": "#FF9AA2",
+    "primary_light": "#FFB7B2",
+    "secondary": "#AEC6CF",
+    "secondary_light": "#C4DAE3",
+    "accent_yellow": "#FDFD96",
+    "accent_green": "#B5EAD7",
+    "background": "#F9F9FB",
+    "surface": "#FFFFFF",
+    "text_primary": "#2D3748",
+    "text_secondary": "#718096",
+    "border": "#E2E8F0",
+    "error": "#FF6B6B",
+    "success": "#B5EAD7",
+    "warning": "#FFDAC1",
+    "tab_active": "#FF9AA2",
+    "tab_inactive": "#A0AEC0"
+  },
+  "typography": {
+    "font_family_heading": "Nunito, System",
+    "font_family_body": "Quicksand, System",
+    "sizes": {
+      "xs": 12,
+      "sm": 14,
+      "md": 16,
+      "lg": 18,
+      "xl": 22,
+      "xxl": 28,
+      "xxxl": 36
+    },
+    "weights": {
+      "regular": "400",
+      "medium": "500",
+      "bold": "700",
+      "black": "900"
+    },
+    "line_heights": {
+      "sm": 20,
+      "md": 24,
+      "lg": 28,
+      "xl": 32
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48
+  },
+  "radii": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "full": 9999
+  },
+  "shadows": {
+    "soft": {
+      "shadowColor": "#AEC6CF",
+      "shadowOffset": { "width": 0, "height": 4 },
+      "shadowOpacity": 0.15,
+      "shadowRadius": 12,
+      "elevation": 4
+    },
+    "medium": {
+      "shadowColor": "#AEC6CF",
+      "shadowOffset": { "width": 0, "height": 6 },
+      "shadowOpacity": 0.2,
+      "shadowRadius": 16,
+      "elevation": 6
+    }
+  },
+  "components": {
+    "BottomTabNavigator": {
+      "backgroundColor": "#FFFFFF",
+      "activeTintColor": "#FF9AA2",
+      "inactiveTintColor": "#A0AEC0",
+      "borderTopWidth": 0,
+      "elevation": 10,
+      "shadowColor": "#AEC6CF",
+      "shadowOffset": { "width": 0, "height": -4 },
+      "shadowOpacity": 0.1,
+      "shadowRadius": 8
+    },
+    "Card": {
+      "backgroundColor": "#FFFFFF",
+      "borderRadius": 16,
+      "padding": 16,
+      "shadowColor": "#AEC6CF",
+      "shadowOffset": { "width": 0, "height": 4 },
+      "shadowOpacity": 0.15,
+      "shadowRadius": 12,
+      "elevation": 4,
+      "marginBottom": 16
+    },
+    "Button_Primary": {
+      "backgroundColor": "#FF9AA2",
+      "borderRadius": 24,
+      "paddingVertical": 14,
+      "paddingHorizontal": 24,
+      "alignItems": "center",
+      "justifyContent": "center"
+    },
+    "Button_Secondary": {
+      "backgroundColor": "#AEC6CF",
+      "borderRadius": 24,
+      "paddingVertical": 14,
+      "paddingHorizontal": 24,
+      "alignItems": "center",
+      "justifyContent": "center"
+    },
+    "Button_Text": {
+      "color": "#FFFFFF",
+      "fontSize": 16,
+      "fontWeight": "700"
+    },
+    "Input": {
+      "backgroundColor": "#F9F9FB",
+      "borderWidth": 1,
+      "borderColor": "#E2E8F0",
+      "borderRadius": 12,
+      "padding": 16,
+      "fontSize": 16,
+      "color": "#2D3748"
+    },
+    "Badge": {
+      "paddingVertical": 4,
+      "paddingHorizontal": 8,
+      "borderRadius": 8,
+      "alignSelf": "flex-start"
+    },
+    "FAB": {
+      "position": "absolute",
+      "bottom": 24,
+      "right": 24,
+      "backgroundColor": "#FF9AA2",
+      "width": 56,
+      "height": 56,
+      "borderRadius": 28,
+      "alignItems": "center",
+      "justifyContent": "center",
+      "elevation": 6,
+      "shadowColor": "#FF9AA2",
+      "shadowOffset": { "width": 0, "height": 4 },
+      "shadowOpacity": 0.3,
+      "shadowRadius": 8
+    },
+    "Charts": {
+      "library": "react-native-chart-kit",
+      "backgroundColor": "#FFFFFF",
+      "backgroundGradientFrom": "#FFFFFF",
+      "backgroundGradientTo": "#FFFFFF",
+      "color": "rgba(174, 198, 207, 1)",
+      "labelColor": "rgba(45, 55, 72, 1)",
+      "propsForDots": {
+        "r": "4",
+        "strokeWidth": "2",
+        "stroke": "#FF9AA2"
+      }
+    }
+  },
+  "testing": {
+    "attribute": "testID",
+    "convention": "kebab-case, role-based",
+    "example": "testID='login-form-submit-button'"
+  },
+  "layout_guidelines": {
+    "screen_container": "flex: 1, backgroundColor: '#F9F9FB'",
+    "content_padding": "paddingHorizontal: 16, paddingTop: 16",
+    "header_alignment": "Left-aligned for dashboard, centered for internal pages.",
+    "list_items": "Row-based layout, photo on left (borderRadius 12), details in center, actions/price on right. Use alignItems: 'center' for vertical centering."
+  },
+  "image_urls": {
+    "category_bebe": {
+      "url": "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxiYWJ5JTIwY2xvdGhlcyUyMGZsYXRsYXl8ZW58MHx8fHwxNzgwODQ4MTA2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Baby clothes flatlay, suitable for 'Bebê' category placeholder."
+    },
+    "category_menina": {
+      "url": "https://images.unsplash.com/photo-1578897367107-2828e351c8a8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxsaXR0bGUlMjBnaXJsJTIwZHJlc3N8ZW58MHx8fHwxNzgwODQ4MTA2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Little girl dress, suitable for 'Menina' category placeholder."
+    },
+    "category_menino": {
+      "url": "https://images.unsplash.com/photo-1596392927852-2a18c336fb78?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxsaXR0bGUlMjBib3klMjBvdXRmaXR8ZW58MHx8fHwxNzgwODQ4MTA2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Little boy outfit, suitable for 'Menino' category placeholder."
+    },
+    "category_calcados": {
+      "url": "https://images.pexels.com/photos/13822967/pexels-photo-13822967.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Kids shoes, suitable for 'Calçados' category placeholder."
+    },
+    "category_acessorios": {
+      "url": "https://images.pexels.com/photos/14243394/pexels-photo-14243394.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Baby accessories, suitable for 'Acessórios' category placeholder."
+    },
+    "avatar_placeholder": {
+      "url": "https://images.unsplash.com/photo-1531384441138-2736e62e0919?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxkZWZhdWx0JTIwcHJvZmlsZXxlbnwwfHx8fDE3ODA4NDgxMDZ8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Default avatar for Customers (Clientes)."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use StyleSheet.create for all styling instead of Tailwind classes.",
+    "Implement testID attribute for all interactive elements.",
+    "Use Lucide-react-native or vector-icons for icons, styled with primary or secondary colors.",
+    "Dashboard charts should use the specified pastel colors from the palette.",
+    "Ensure input fields have sufficient padding and clear borders.",
+    "Use KeyboardAvoidingView and ScrollView where appropriate for mobile forms.",
+    "Implement the shopping cart with clear item separation and a distinct primary CTA for checkout."
+  ]
+}
