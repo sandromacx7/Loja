@@ -1,0 +1,43 @@
+{
+  "summary": "Backend-only testing of Loja Infantil API. Created /app/backend/tests/backend_test.py with 35 pytest cases covering auth (register/login/me/guards), products CRUD + price formula, customers CRUD, sales (stock decrement, profit, movement logging, error cases), stock movements (in/out/negative-block), dashboard KPIs + 7-day chart, reports (top-products + sales-by-category), and financial CRUD + toggle. All 35 tests PASSED (100%). Auto-seed verified: 10 products and 3 customers seeded on startup. Price formula verified: cost=12,margin=100->24; cost=30,margin=150->75; cost=20,margin=100->40; update recalculates (cost=50,margin=80->90). bcrypt+JWT working (re-login after register). All 9 protected endpoints return 401 without token.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/sales", "issue": "When discount > profit, sale.profit becomes negative (profit_after = profit - discount). May be intentional but could surprise reporting. Consider clamping or surfacing in dashboard."},
+      {"endpoint": "Models", "issue": "datetime fields are stored as ISO strings via model_dump() but Pydantic models use datetime type; the dashboard date filter uses .isoformat() string comparison which works only because Mongo stores them as strings. Works today but is fragile if any document is ever inserted as native BSON datetime."},
+      {"endpoint": "POST /api/seed", "issue": "Duplicate seeding logic exists in both POST /api/seed and the startup handler. Should be DRY-extracted into one helper."},
+      {"endpoint": "Startup", "issue": "Unused 'from fastapi import Request' inside on_startup handler (dead import)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "OPTIONAL: Clamp sale.profit at 0 when discount exceeds gross profit (or document negative-profit behavior).",
+    "OPTIONAL: Extract seed logic into a shared async function reused by POST /api/seed and the startup handler.",
+    "OPTIONAL: Remove unused 'from fastapi import Request' inside on_startup."
+  ],
+  "critical_code_review_comments": [
+    "server.py is 583 lines - approaching 700-line threshold; consider splitting into routers (auth.py, products.py, sales.py, dashboard.py) before adding more features.",
+    "MongoDB _id is correctly excluded everywhere via projection {\"_id\": 0}.",
+    "JWT_SECRET defaults to a literal in code; for production it should be required from env (raise if missing).",
+    "datetime stored as ISO strings via Pydantic model_dump() - date range queries on /dashboard rely on lexicographic string compare which only works because all values are stored the same way. Acceptable for MVP."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (created)",
+    "/app/memory/test_credentials.md (added admin credentials)"
+  ],
+  "success_rate": {"backend": "100% (35/35)", "frontend": "not tested (backend-only request)"},
+  "seed_data_creation": "No manual seeding needed - backend auto-seeds 10 products + 3 customers on startup when products collection empty. Verified present via GET /api/products and /api/customers.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Admin user admin@lojainfantil.com / admin123 is already registered (role=admin, first user). Reuse it via login. Tests use TEST_ prefix and clean up after themselves. Auto-seed only runs when products collection is empty, so dropping the DB will repopulate; existing TEST_ leftovers from any failed run are harmless. Frontend testing was NOT performed per the review_request (testing_type: backend only).",
+  "rca_of_issue": "No bugs found - all 35 backend tests passed on first run."
+}
