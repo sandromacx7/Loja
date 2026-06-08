@@ -388,7 +388,7 @@ async def dashboard(current=Depends(get_current_user)):
     month_start = today_start.replace(day=1)
 
     async def sum_sales(since: datetime):
-        cursor = db.sales.find({"created_at": {"$gte": since.isoformat()}}, {"_id": 0, "total": 1, "profit": 1})
+        cursor = db.sales.find({"created_at": {"$gte": since}}, {"_id": 0, "total": 1, "profit": 1})
         total = 0.0
         profit = 0.0
         count = 0
@@ -413,7 +413,7 @@ async def dashboard(current=Depends(get_current_user)):
         day = today_start - timedelta(days=i)
         next_day = day + timedelta(days=1)
         cursor = db.sales.find(
-            {"created_at": {"$gte": day.isoformat(), "$lt": next_day.isoformat()}},
+            {"created_at": {"$gte": day, "$lt": next_day}},
             {"_id": 0, "total": 1},
         )
         day_total = 0.0
